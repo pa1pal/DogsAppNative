@@ -157,15 +157,15 @@ class DogsDetailsFragment : Fragment() {
             }
 
         binding.shareDeeplink.setOnClickListener {
-            detailsViewModel.trackEventFromApi(breedName, Constants.CUSTOM_TRACK_SHARE_EVENT)
+//            detailsViewModel.trackEventFromApi(breedName, Constants.CUSTOM_TRACK_SHARE_EVENT)
             val lp = LinkProperties()
                 .addControlParameter("breed", args.breed)
-//            branchUniversalObject.generateShortUrl(requireContext(), lp, object : BranchLinkCreateListener{
-//                override fun onLinkCreate(url: String?, error: BranchError?) {
-//                    Log.d("Dogs details", "onLinkCreate: $url")
-//                    Log.d("Dogs details", "onLinkCreate: $error")
-//                }
-//            })
+            branchUniversalObject.generateShortUrl(requireContext(), lp, object : BranchLinkCreateListener{
+                override fun onLinkCreate(url: String?, error: BranchError?) {
+                    Log.d("Dogs details", "onLinkCreate: $url")
+                    Log.d("Dogs details", "onLinkCreate: $error")
+                }
+            })
 //             Create a Link Properties instance
 
             Branch.getInstance().share(
