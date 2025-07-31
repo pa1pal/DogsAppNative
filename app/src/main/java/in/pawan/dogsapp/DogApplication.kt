@@ -38,6 +38,7 @@ class DogApplication: Application() {
             try {
                 // Your background work here
                 Branch.enableLogging(BranchLogger.BranchLogLevel.VERBOSE)
+                Branch.expectDelayedSessionInitialization(true)
                 Branch.getAutoInstance(applicationContext)
                 Log.d("MyApp", "Branch SDK init started")
                 delay(5000)
