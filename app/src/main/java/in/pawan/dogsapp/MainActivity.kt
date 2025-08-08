@@ -35,6 +35,8 @@ class MainActivity : AppCompatActivity() {
         super.onStart()
         Log.d(TAG, "onStart")
         Log.e("branch params", Branch.getInstance().latestReferringParams.toString())
+        Branch.sessionBuilder(this).withCallback(branchReferralInitListener).init()
+
     }
 
     override fun onResume() {
@@ -83,13 +85,13 @@ class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         Log.d(TAG, "onNewIntent")
         setIntent(intent)
-//        if (intent != null &&
-//            intent.hasExtra("branch_force_new_session") &&
-//            intent.getBooleanExtra("branch_force_new_session", false)) {
-//            Log.i("onNewIntent", "Branch SDK reinitialized")
-//            Branch.sessionBuilder(null).withCallback(branchReferralInitListener).reInit()
-//        } else {
-//            Log.i("onNewIntent", "Intent is null")
-//        }
+        if (intent != null &&
+            intent.hasExtra("branch_force_new_session") &&
+            intent.getBooleanExtra("branch_force_new_session", false)) {
+            Log.i("onNewIntent", "Branch SDK reinitialized")
+            Branch.sessionBuilder(this).withCallback(branchReferralInitListener).reInit()
+        } else {
+            Log.i("onNewIntent", "Intent is null")
+        }
     }
 }
