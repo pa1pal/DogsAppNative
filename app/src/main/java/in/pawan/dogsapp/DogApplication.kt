@@ -5,6 +5,7 @@ import android.util.Log
 import dagger.hilt.android.HiltAndroidApp
 import io.branch.referral.Branch
 import io.branch.referral.BranchLogger
+import io.branch.referral.Defines
 
 @HiltAndroidApp
 class DogApplication: Application() {
@@ -16,8 +17,13 @@ class DogApplication: Application() {
 
 //        Branch.expectDelayedSessionInitialization(true)
         Branch.enableLogging(BranchLogger.BranchLogLevel.VERBOSE)
+        Branch.expectDelayedSessionInitialization(true)
+
 
         Branch.getAutoInstance(this)
+        // Set consumer preference level to "Analytics Only"
+//        Branch.getInstance().setConsumerProtectionAttributionLevel(Defines.BranchAttributionLevel.)
+//        Branch.getAutoInstance(this)
 
     }
 }

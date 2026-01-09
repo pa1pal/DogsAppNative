@@ -1,10 +1,12 @@
 package `in`.pawan.dogsapp.ui.main.details
 
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.annotation.RequiresApi
 import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -74,12 +76,13 @@ class DogsDetailsFragment : Fragment() {
     }
 
     private fun trackViewEvent(breed: String?) {
-        BranchEvent(BRANCH_STANDARD_EVENT.VIEW_ITEM)
+        BranchEvent(BRANCH_STANDARD_EVENT.PURCHASE)
             .addCustomDataProperty(Constants.VIEWED_BREED, breed)
             .logEvent(requireContext())
     }
 
 
+    @RequiresApi(Build.VERSION_CODES.LOLLIPOP_MR1)
     private fun setListeners() {
         binding.sampleEvent.setOnClickListener {
             val buo = BranchUniversalObject()
@@ -102,7 +105,7 @@ class DogsDetailsFragment : Fragment() {
                         .setProductVariant("test_prod_variant")
                         .setQuantity(1.5)
                         .setSku("test_sku")
-                        .setContentSchema(BranchContentSchema.COMMERCE_PRODUCT)
+                        .setContentSchema(BranchContentSchema.COMMERCE_OTHER)
                 )
 
                 .addKeyWord("keyword1")
@@ -138,7 +141,7 @@ class DogsDetailsFragment : Fragment() {
 
 
 //  Do not add an empty branchUniversalObject to the BranchEvent
-            BranchEvent(BRANCH_STANDARD_EVENT.PURCHASE)
+            BranchEvent(BRANCH_STANDARD_EVENT.VIEW_ITEM)
                 .setAffiliation("test_affiliation")
                 .setCustomerEventAlias("my_custom_alias3")
                 .setCoupon("Coupon Code")

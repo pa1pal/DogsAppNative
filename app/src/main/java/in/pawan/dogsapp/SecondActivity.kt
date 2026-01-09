@@ -1,11 +1,14 @@
 package `in`.pawan.dogsapp
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+
 
 class SecondActivity : AppCompatActivity() {
     private val TAG = "SecondActivity"
@@ -21,6 +24,22 @@ class SecondActivity : AppCompatActivity() {
             insets
         }
     }
+
+//    override fun onBackPressed() {
+//        super.onBackPressed()
+//        val newIntent = Intent(this, MainActivity::class.java)
+//
+//
+//        // Set the action and category
+//        newIntent.setAction(Intent.ACTION_VIEW)
+//        newIntent.addCategory(Intent.CATEGORY_BROWSABLE)
+//
+//
+//        // Set the URI data
+//        val data = Uri.parse("dogsapp://open/sadasd")
+//        newIntent.setData(data)
+//        startActivity(newIntent);
+//    }
 
     override fun onStart() {
         super.onStart()
