@@ -1,6 +1,7 @@
 package `in`.pawan.dogsapp.ui.main.list
 
 import `in`.pawan.dogsapp.databinding.ItemBreedBinding
+import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -28,7 +29,7 @@ class BreedAdapter(
 
     object Comparator : DiffUtil.ItemCallback<String>() {
         override fun areItemsTheSame(oldItem: String, newItem: String): Boolean {
-            return String == String
+            return oldItem == newItem
         }
 
         override fun areContentsTheSame(
@@ -43,8 +44,22 @@ class BreedAdapter(
 class BreedViewHolder(private val binding: ItemBreedBinding) : RecyclerView.ViewHolder(binding.root) {
     fun bind(breedName: String, onBreedClickListener: onBreedClick) {
         binding.breedTv.text = breedName
-        binding.breedLayout.setOnClickListener {
-            onBreedClickListener.invoke(breedName)
+
+        binding.breedCard.isFocusable = true
+        binding.breedCard.isFocusableInTouchMode = true
+        binding.breedCard.setOnClickListener { onBreedClickListener.invoke(breedName) }
+
+        binding.breedCard.setOnKeyListener { v, keyCode, event ->
+            if (event.action != KeyEvent.ACTION_UP) return@setOnKeyListener false
+            when (keyCode) {
+                KeyEvent.KEYCODE_DPAD_CENTER,
+                KeyEvent.KEYCODE_ENTER,
+                KeyEvent.KEYCODE_NUMPAD_ENTER -> {
+                    v.performClick()
+                    true
+                }
+                else -> false
+            }
         }
     }
 }

@@ -1,5 +1,8 @@
 package `in`.pawan.dogsapp.ui.main
 
+import android.app.UiModeManager
+import android.content.Context
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -10,8 +13,10 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.navigation.findNavController
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import dagger.hilt.android.AndroidEntryPoint
+import `in`.pawan.dogsapp.R
 import `in`.pawan.dogsapp.data.ApiResponse
 import `in`.pawan.dogsapp.databinding.FragmentMainBinding
 import `in`.pawan.dogsapp.ui.main.list.BreedAdapter
@@ -69,10 +74,18 @@ class MainFragment : Fragment() {
     }
 
     private fun viewInitialization() {
-        val mLayoutManager =
+        val mLayoutManager = if (isRunningOnTV()) {
+            GridLayoutManager(requireContext(), 2)
+        } else {
             LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+        }
         binding.breedsRv.layoutManager = mLayoutManager
         binding.breedsRv.adapter = breedsAdapter
+    }
+
+    private fun isRunningOnTV(): Boolean {
+        val uiModeManager = requireContext().getSystemService(Context.UI_MODE_SERVICE) as UiModeManager
+        return uiModeManager.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION
     }
 
     private fun navigateToBreedDetailsPage(breed: String) {
@@ -100,6 +113,16 @@ class MainFragment : Fragment() {
                 is ApiResponse.Success -> {
                     binding.progressBar.hide()
                     breedsAdapter.submitList(it.data?.message)
+
+                    if (isRunningOnTV()) {
+                        binding.breedsRv.post {
+                            binding.breedsRv.requestFocus()
+                            binding.breedsRv.findViewHolderForAdapterPosition(0)
+                                ?.itemView
+                                ?.findViewById<View>(R.id.breedCard)
+                                ?.requestFocus()
+                        }
+                    }
                 }
 
                 else -> {}

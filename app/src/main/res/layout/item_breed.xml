@@ -7,8 +7,12 @@
     android:layout_height="wrap_content">
 
     <androidx.cardview.widget.CardView
+        android:id="@+id/breedCard"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:focusable="true"
+        android:clickable="true"
+        android:background="@drawable/item_focus_selector"
         app:cardUseCompatPadding="true"
         app:cardCornerRadius="4dp"
         app:layout_constraintEnd_toEndOf="parent"
