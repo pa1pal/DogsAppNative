@@ -11,7 +11,6 @@ import `in`.pawan.dogsapp.ui.main.MainFragmentDirections
 import io.branch.referral.Branch
 import io.branch.referral.Branch.BranchReferralInitListener
 
-
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
@@ -23,86 +22,13 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         setContentView(R.layout.activity_main)
     }
 
     override fun onStart() {
         super.onStart()
-
-//        AlertDialog.Builder(this)
-//            .setTitle("Navigate to Details?")
-//            .setMessage("Accept cookies")
-//            .setPositiveButton("Yes") { dialog, _ ->
-//               Branch.getInstance().disableTracking(false)
-//            }
-//            .setNegativeButton("No") { dialog, _ ->
-//                Branch.getInstance().disableTracking(true)
-//                dialog.dismiss()
-//            }
-//            .show()
-
-//        this.intent.putExtra("branch_force_new_session", "true")
-//        onNewIntent(this.intent)
-
-//        Branch.sessionBuilder(null).withCallback(branchReferralInitListener).withData(this.intent.data).init()
-
-//        Branch.sessionBuilder(null).withCallback { referringParams, error ->
-//            if (error == null) {
-//
-//                Log.i("BRANCH SDK logs", referringParams.toString())
-//                if (referringParams?.has("breed") == true) {
-//                    val action = MainFragmentDirections.actionMainFragmentToDogsDetailsFragment(
-//                        breed = if (referringParams?.has("breed") == true) {
-//                            referringParams?.getString("breed")
-//                        } else ""
-//                    )
-//
-//                    this.findNavController(R.id.nav_host_fragment).navigate(action)
-//
-//                }
-//            } else {
-//                Log.e("BRANCH SDK", error.message)
-//            }
-//
-//        }.withData(this.intent.data).init()
+        Branch.sessionBuilder(null).withCallback(branchReferralInitListener).withData(this.intent.data).init()
         Log.e("branch params", Branch.getInstance().latestReferringParams.toString())
-
-//        Branch.sessionBuilder(this).withCallback { branchUniversalObject, linkProperties, error ->
-//
-//            if (error == null) {
-//
-//                Log.i("BRANCH SDK logs", linkProperties.toString())
-////                if (linkProperties?.has("breed") == true) {
-////                    val action = MainFragmentDirections.actionMainFragmentToDogsDetailsFragment(
-////                        breed = if (linkProperties?.has("breed") == true) {
-////                            linkProperties?.getString("breed")
-////                        } else ""
-////                    )
-////
-////                    this.findNavController(R.id.nav_host_fragment).navigate(action)
-////
-////                }
-//            } else {
-//                Log.e("BRANCH SDK", error.message)
-//            }
-//
-//
-////            if (error != null) {
-////                Log.e("BranchSDK_Tester", "branch init failed. Caused by -" + error.message)
-////            } else {
-////                Log.i("BranchSDK_Tester", "branch init complete!")
-////                if (branchUniversalObject != null) {
-////                    Log.i("BranchSDK_Tester", "title " + branchUniversalObject.title)
-////                    Log.i("BranchSDK_Tester", "CanonicalIdentifier " + branchUniversalObject.canonicalIdentifier)
-////                    Log.i("BranchSDK_Tester", "metadata " + branchUniversalObject.contentMetadata.convertToJson())
-////                }
-////                if (linkProperties != null) {
-////                    Log.i("BranchSDK_Tester", "Channel " + linkProperties.channel)
-////                    Log.i("BranchSDK_Tester", "control params " + linkProperties.controlParams)
-////                }
-////            }
-//        }.withData(this.intent.data).init()
     }
 
     private val branchReferralInitListener =
