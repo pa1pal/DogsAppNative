@@ -14,7 +14,7 @@ class DogApplication: Application() {
 //        Branch.enableLogging()
 
 
-//        Branch.expectDelayedSessionInitialization(true)
+        Branch.expectDelayedSessionInitialization(true)
         Branch.enableLogging(BranchLogger.BranchLogLevel.VERBOSE)
 
         Branch.getAutoInstance(this)

@@ -21,16 +21,30 @@
             tools:targetApi="29" />
 
         <activity
-            android:name=".MainActivity"
+            android:name=".SplashActivity"
             android:exported="true"
-            android:configChanges="keyboardHidden|orientation|screenSize"
-            android:windowSoftInputMode="adjustNothing"
-            android:launchMode="singleTask">
+            android:theme="@style/Theme.DogsApp">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".HomeActivity"
+            android:exported="false"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:windowSoftInputMode="adjustNothing"
+            android:launchMode="singleTask">
+        </activity>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:windowSoftInputMode="adjustNothing"
+            android:launchMode="singleTask">
 
             <meta-data
                 android:name="android.app.lib_name"
@@ -44,20 +58,15 @@
              <category android:name="android.intent.category.BROWSABLE" />
              </intent-filter>
 
-            <intent-filter android:autoVerify="false">
+            <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data
-                    android:host="pawanpal1.test-app.link"
-                    android:scheme="https" />
+
                 <data android:scheme="https" />
                 <data android:host="pawanpal1.app.link" />
-                <data
-                    android:host="pawan.devishetty.in"
-                    android:scheme="https" />
 
                 <!-- example-alternate domain is required for App Links when the Journeys/Web SDK and Deepviews are used inside your website. -->
             </intent-filter>
