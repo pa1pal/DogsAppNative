@@ -25,6 +25,11 @@ class HomeActivity : AppCompatActivity() {
         intent.putExtra("branch_force_new_session", true)
         setContentView(R.layout.activity_home)
 
+        findViewById<android.widget.Button>(R.id.btnGoToMain).setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+        }
+
     }
 
     override fun onStart() {
@@ -36,7 +41,7 @@ class HomeActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         Log.d("branch", "HomeActivity: onResume")
-        intent.putExtra("branch_force_new_session", true)
+//        intent.putExtra("branch_force_new_session", true)
     }
 
     override fun onPause() {

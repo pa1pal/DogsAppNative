@@ -49,7 +49,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         Log.d("branch", "MainActivity: onResume")
-        intent.putExtra("branch_force_new_session", true)
+//        intent.putExtra("branch_force_new_session", true)
     }
 
     override fun onPause() {
