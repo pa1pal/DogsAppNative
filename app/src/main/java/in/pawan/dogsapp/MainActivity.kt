@@ -43,7 +43,7 @@ class MainActivity : AppCompatActivity() {
         Log.e("branch params", Branch.getInstance().latestReferringParams.toString())
         Log.i("BranchSDK", "onStart call");
 
-        Branch.sessionBuilder(this).withCallback(branchReferralInitListener).init()
+//        Branch.sessionBuilder(this).withCallback(branchReferralInitListener).init()
     }
 
     override fun onResume() {

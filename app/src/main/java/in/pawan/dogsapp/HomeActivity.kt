@@ -35,7 +35,7 @@ class HomeActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         Log.d("branch", "HomeActivity: onStart")
-        Branch.sessionBuilder(this).withCallback(branchReferralInitListener).init()
+//        Branch.sessionBuilder(this).withCallback(branchReferralInitListener).init()
     }
 
     override fun onResume() {
@@ -78,7 +78,7 @@ class HomeActivity : AppCompatActivity() {
             intent.getBooleanExtra("branch_force_new_session", false)) {
             Log.i("onNewIntent", "Branch SDK reinitialized");
 
-            Branch.sessionBuilder(this).withCallback(branchReferralInitListener).reInit()
+//            Branch.sessionBuilder(this).withCallback(branchReferralInitListener).reInit()
 
 
         } else {

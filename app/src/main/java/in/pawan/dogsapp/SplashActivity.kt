@@ -22,14 +22,27 @@ class SplashActivity : AppCompatActivity() {
         Handler(Looper.getMainLooper()).postDelayed({
             val intent = Intent(this, HomeActivity::class.java)
             startActivity(intent)
-            finish()
+//            finish()
         }, 3000)
     }
 
     override fun onStart() {
         super.onStart()
         Log.d("branch", "SplashActivity: onStart")
+        Branch.sessionBuilder(this).withCallback(branchReferralInitListener).init()
     }
+
+    private val branchReferralInitListener =
+        BranchReferralInitListener { referringParams, error -> // do stuff with deep link data (nav to page, display content, etc)
+            if (error == null) {
+                Log.i("BRANCH SDK logs", referringParams.toString())
+
+            } else {
+                Log.e("Branch Init Config", "Error while initializing: " + error.message)
+            }
+        }
+
+
 
     override fun onResume() {
         super.onResume()
