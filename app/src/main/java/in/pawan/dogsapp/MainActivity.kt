@@ -85,13 +85,9 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
 
         super.onNewIntent(intent)
-        if (intent == null) {
-            Log.i("onNewIntent", "Intent is null")
-            return
-        }
 
         setIntent(intent)
         intent.putExtra("branch_force_new_session", true)
