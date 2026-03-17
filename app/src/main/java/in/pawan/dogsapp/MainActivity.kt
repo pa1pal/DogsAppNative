@@ -10,6 +10,11 @@ import dagger.hilt.android.AndroidEntryPoint
 import `in`.pawan.dogsapp.ui.main.MainFragmentDirections
 import io.branch.referral.Branch
 import io.branch.referral.Branch.BranchReferralInitListener
+import io.branch.referral.BranchError
+import io.branch.referral.ServerRequestGetLATD
+import io.branch.referral.ServerRequestGetLATD.BranchLastAttributedTouchDataListener
+import org.json.JSONObject
+
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -29,6 +34,21 @@ class MainActivity : AppCompatActivity() {
         super.onStart()
         Branch.sessionBuilder(null).withCallback(branchReferralInitListener).withData(this.intent.data).init()
         Log.e("branch params", Branch.getInstance().latestReferringParams.toString())
+
+        Branch.getInstance().getLastAttributedTouchData(
+            ServerRequestGetLATD.BranchLastAttributedTouchDataListener { jsonObject, error ->
+                if (error == null) {
+                    Log.i("BRANCH LATD", "Last Attributed Touch Data:")
+                    jsonObject?.keys()?.forEach { key ->
+                        val value = jsonObject.get(key)
+                        Log.i("BRANCH LATD", "Key: $key, Value: $value")
+                    }
+                } else {
+                    Log.e("BRANCH LATD", "Error getting LATD: ${error.message}")
+                }
+            }
+        )
+
     }
 
     private val branchReferralInitListener =
@@ -48,6 +68,9 @@ class MainActivity : AppCompatActivity() {
             } else {
                 Log.e("Branch Init Config", "Error while initializing: " + error.message)
             }
+
+
+
         }
 
     override fun onNewIntent(intent: Intent?) {
