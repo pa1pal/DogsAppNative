@@ -11,13 +11,11 @@ class DogApplication: Application() {
     override fun onCreate() {
         super.onCreate()
 
-//        Branch.enableLogging()
-
-
-//        Branch.expectDelayedSessionInitialization(true)
         Branch.enableLogging(BranchLogger.BranchLogLevel.VERBOSE)
+        Branch.expectDelayedSessionInitialization(true)
 
         Branch.getAutoInstance(this)
+
 
     }
 }

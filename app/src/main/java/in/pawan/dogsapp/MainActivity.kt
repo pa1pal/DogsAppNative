@@ -32,22 +32,46 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+
+
+        val sharedPreferences = getSharedPreferences("BranchPrefs", MODE_PRIVATE)
+        val hasOpenedBefore = sharedPreferences.getString("branchAppOpenedBefore", null)
+        Log.i("Branch", "hasOpenedBefore retrieved from SharedPreferences: $hasOpenedBefore")
+
+        if (hasOpenedBefore == null) {
+            sharedPreferences.edit().putString("branchAppOpenedBefore", "true").apply()
+            Log.i("Branch", "First app open detected. Skipping Branch identity setup.")
+        } else {
+            val identitySet = sharedPreferences.getString("branchIdentitySet", null)
+            Log.i("Branch", "identitySet retrieved from SharedPreferences: $identitySet")
+
+            if (identitySet == null) {
+                Log.i("Branch", "Identity not set. Setting Branch identity to user123...")
+                Branch.getInstance().setIdentity("user123")
+                sharedPreferences.edit().putString("branchIdentitySet", "true").apply()
+                Log.i("Branch", "Identity set successfully and saved to SharedPreferences.")
+            } else {
+                Log.i("Branch", "Identity was already set.")
+            }
+        }
+
+
         Branch.sessionBuilder(null).withCallback(branchReferralInitListener).withData(this.intent.data).init()
         Log.e("branch params", Branch.getInstance().latestReferringParams.toString())
 
-        Branch.getInstance().getLastAttributedTouchData(
-            ServerRequestGetLATD.BranchLastAttributedTouchDataListener { jsonObject, error ->
-                if (error == null) {
-                    Log.i("BRANCH LATD", "Last Attributed Touch Data:")
-                    jsonObject?.keys()?.forEach { key ->
-                        val value = jsonObject.get(key)
-                        Log.i("BRANCH LATD", "Key: $key, Value: $value")
-                    }
-                } else {
-                    Log.e("BRANCH LATD", "Error getting LATD: ${error.message}")
-                }
-            }
-        )
+//        Branch.getInstance().getLastAttributedTouchData(
+//            ServerRequestGetLATD.BranchLastAttributedTouchDataListener { jsonObject, error ->
+//                if (error == null) {
+//                    Log.i("BRANCH LATD", "Last Attributed Touch Data:")
+//                    jsonObject?.keys()?.forEach { key ->
+//                        val value = jsonObject.get(key)
+//                        Log.i("BRANCH LATD", "Key: $key, Value: $value")
+//                    }
+//                } else {
+//                    Log.e("BRANCH LATD", "Error getting LATD: ${error.message}")
+//                }
+//            }
+//        )
 
     }
 
