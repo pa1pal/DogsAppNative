@@ -99,7 +99,11 @@ class MainFragment : Fragment() {
                 }
                 is ApiResponse.Success -> {
                     binding.progressBar.hide()
-                    breedsAdapter.submitList(it.data?.message)
+                    breedsAdapter.submitList(it.data?.message) {
+                        // Signal Time To Full Display for Macrobenchmark once the
+                        // RecyclerView has actually committed the loaded data.
+                        activity?.reportFullyDrawn()
+                    }
                 }
 
                 else -> {}

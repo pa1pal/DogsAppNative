@@ -1,6 +1,7 @@
 package `in`.pawan.dogsapp
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
@@ -10,6 +11,10 @@ import dagger.hilt.android.AndroidEntryPoint
 import `in`.pawan.dogsapp.ui.main.MainFragmentDirections
 import io.branch.referral.Branch
 import io.branch.referral.Branch.BranchReferralInitListener
+import io.branch.referral.BranchError
+import org.json.JSONException
+import org.json.JSONObject
+
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -23,47 +28,46 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        this.intent.data?.let { handleDeepLink(it) }
     }
-
-    override fun onStart() {
-        super.onStart()
-        Branch.sessionBuilder(null).withCallback(branchReferralInitListener).withData(this.intent.data).init()
-        Log.e("branch params", Branch.getInstance().latestReferringParams.toString())
-    }
-
-    private val branchReferralInitListener =
-        BranchReferralInitListener { referringParams, error -> // do stuff with deep link data (nav to page, display content, etc)
-            if (error == null) {
-                    Log.i("BRANCH SDK logs", referringParams.toString())
-                    if (referringParams?.has("breed") == true) {
-                        val action = MainFragmentDirections.actionMainFragmentToDogsDetailsFragment(
-                            breed = if (referringParams?.has("breed") == true) {
-                                referringParams?.getString("breed")
-                            } else ""
-                        )
-
-                        this.findNavController(R.id.nav_host_fragment).navigate(action)
-
-                    }
-            } else {
-                Log.e("Branch Init Config", "Error while initializing: " + error.message)
-            }
-        }
 
     override fun onNewIntent(intent: Intent?) {
-
         super.onNewIntent(intent)
         setIntent(intent)
+        this.intent.data?.let { handleDeepLink(it) }
+    }
 
-//        intent.putExtras("branch_force_new_session", true)
+    private fun handleDeepLink(data: Uri) {
+        Branch.getInstance().requestDeepLinkData(data, object : BranchReferralInitListener {
+            override fun onInitFinished(referringParams: JSONObject?, error: BranchError?) {
+                if (error == null) {
+                    if (referringParams != null) {
+                        try {
+                            Log.d("BranchSDK_Testbed", "Deep Link Params: " + referringParams.toString(2))
 
-        if (intent != null &&
-            intent.hasExtra("branch_force_new_session") &&
-            intent.getBooleanExtra("branch_force_new_session", false)) {
-            Log.i("onNewIntent", "Branch SDK reinitialized");
-            Branch.sessionBuilder(null).withCallback(branchReferralInitListener).reInit();
-        } else {
-            Log.i("onNewIntent", "Intent is null");
-        }
+                            Log.i("BRANCH SDK logs", referringParams.toString())
+                            if (referringParams?.has("breed") == true) {
+                                val action = MainFragmentDirections.actionMainFragmentToDogsDetailsFragment(
+                                    breed = if (referringParams?.has("breed") == true) {
+                                        referringParams?.getString("breed")
+                                    } else ""
+                                )
+
+                                this@MainActivity.findNavController(R.id.nav_host_fragment).navigate(action)
+
+                            }
+
+                        } catch (e: JSONException) {
+                            e.printStackTrace()
+                        }
+                    }
+                } else {
+                    Log.e(
+                        "BranchSDK_Testbed",
+                        "Deep Link Error: " + error.getMessage() + " (Code: " + error.getErrorCode() + ")"
+                    )
+                }
+            }
+        })
     }
 }
