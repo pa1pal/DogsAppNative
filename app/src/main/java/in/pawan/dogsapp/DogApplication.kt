@@ -12,8 +12,6 @@ class DogApplication: Application() {
         super.onCreate()
 
 //        Branch.enableLogging()
-
-
 //        Branch.expectDelayedSessionInitialization(true)
         Branch.enableLogging(BranchLogger.BranchLogLevel.VERBOSE)
 
